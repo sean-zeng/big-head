@@ -10,3 +10,16 @@ __pycache__/
 # Editors
 .vscode/
 .idea/
+
+# Local agent workspace (never tracked by git)
+workspace/*
+!workspace/README.md
+!workspace/inbox/
+workspace/inbox/*
+!workspace/inbox/.gitkeep
+!workspace/outputs/
+workspace/outputs/*
+!workspace/outputs/.gitkeep
+!workspace/tmp/
+workspace/tmp/*
+!workspace/tmp/.gitkeep
