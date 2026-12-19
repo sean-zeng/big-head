@@ -50,6 +50,7 @@
 - `xlsx`：讀取、清理、計算公式、格式化或建立 `.xlsx` 試算表
 - `skill-creator`：建立、修改或優化 skill
 - `eslite-stock-sync`：大頭自用 skill，依公司每日庫存表（本倉 + 凱耀倉）與誠品 SCM 轉單可銷售數產出異動申請表與核對明細
+- `marais-stock-sync`：大頭自用 skill，依公司每日庫存表（本倉 + 凱耀倉）與 MARAIS（瑪黑）上架中／已下架 SKU 匯出檔產出下調、補庫存重上架與缺貨子規格歸零清單
 
 ### Skills 維護規則
 
