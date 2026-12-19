@@ -55,11 +55,16 @@
 
 ### Skills 維護規則
 
+- 上游 skills 來源為 [`anthropics/skills`](https://github.com/anthropics/skills)，精確版本、tree SHA 與 hash 記錄於 [`skills-lock.json`](./skills-lock.json)（`commit`、`treeSha`、`contentHash`；`contentHash` 忽略 POSIX 執行權限位元以相容 Windows）。授權資訊見各上游 skill 目錄內的 `LICENSE.txt`（`doc-coauthoring` 未附 `LICENSE.txt`）。
 - **不要直接修改**列在 `skills-lock.json` 中的上游 skill 內容，以免與上游同步衝突（drift）。
 - 若要新增大頭自用 skill，同樣放在 `.agents/skills/` 底下，但**不要**加入 `skills-lock.json`。
-- 常用同步指令：
-  - `uv run scripts/sync-skills.py --check`：檢查上游更新或本地變動（dry-run）
+- 若要新增其他上游 skill：在 `skills-lock.json` 的 `skills` 底下新增一筆（只需填 `source`、`repo`、`ref`、`path`），再執行 `uv run scripts/sync-skills.py --skill <new-skill>` 自動補齊欄位。
+- 常用同步指令（`scripts/sync-skills.py` 僅依賴 `git` 與 Python 3 標準庫，未裝 `uv` 時也可用 `python3` / `python` 執行）：
+  - `uv run scripts/sync-skills.py --check`：檢查上游更新或本地變動（dry-run；有更新或 drift 時回傳 exit code 1）
   - `uv run scripts/sync-skills.py`：同步所有追蹤中的上游 skills
+  - `uv run scripts/sync-skills.py --check --skill <name...>` / `--skill <name...>`：只檢查或同步指定 skill
+  - `uv run scripts/sync-skills.py --force`：強制覆蓋本地修改
+  - `uv run scripts/sync-skills.py --check --ref <branch-or-tag>`：暫時針對特定分支或 tag 測試（不改寫 lockfile）
 - 部分文件處理 skill 依賴外部工具（例如 `openpyxl`、`pypdf`、LibreOffice 或 Poppler），執行前再確認環境並按需安裝；Python 套件統一透過 `uv` 使用。
 
 ## Python 環境與跨平台規範（`uv`）
