@@ -32,6 +32,14 @@
 | `scripts/sync-skills.py` | 檢查與同步上游 skills 的腳本（僅依賴 `git` 與 Python 3 標準庫） |
 | `.python-version` / `pyproject.toml` / `uv.lock` | `uv` 專案設定與 Python 版本鎖定（預設 `3.14`） |
 | `.gitattributes` | 跨平台換行符號設定（統一 `LF`，確保 macOS / Windows hash 一致） |
+| `workspace/` | 本地工作區（除 `README.md` 與 `.gitkeep` 外皆被 `.gitignore` 忽略） |
+
+### 本地工作區（`workspace/`）規則
+
+- `workspace/inbox/`：Sara 放進來的原始工作檔案。**未經確認不得修改、覆蓋或刪除原檔。**
+- `workspace/outputs/`：大頭完成的任務產出與交付檔案（建議依 `YYYY-MM-DD_主題/` 建立子資料夾，避免檔名互蓋）。
+- `workspace/tmp/`：處理過程中的暫存／中介檔，任務完成後盡量清理。
+- **絕對不要進 Git**：除 `workspace/README.md` 與三個子資料夾的 `.gitkeep` 外，不要對 `workspace/` 內的任何檔案執行 `git add -f`。
 
 ### 已安裝的 Skills（遇到對應任務請優先使用）
 

@@ -2,6 +2,16 @@
 
 Workspace repository for shared agent skills and tooling across multiple AI coding harnesses.
 
+## 本地工作區（`workspace/`）
+
+`workspace/` 是大頭與 Sara 的本地工作區（詳細說明見 [`workspace/README.md`](./workspace/README.md)）：
+
+- `workspace/inbox/`：Sara 想請大頭處理的原始檔案
+- `workspace/outputs/`：大頭完成的任務產出與交付檔案
+- `workspace/tmp/`：過程中的暫存／中介檔
+- 除 `README.md` 與三個子資料夾的 `.gitkeep` 外，其餘內容皆被 `.gitignore` 忽略，**不會被 Git 追蹤**。
+- 重要產出請另外備份，並避免執行 `git clean -fdX` 以免誤刪工作區檔案。
+
 ## Python 環境（`uv`）與跨平台支援
 
 本 repo 使用 **`uv`** 管理 Python 版本（透過 `.python-version` 鎖定 `3.14`），並支援 **macOS 與 Windows**：
