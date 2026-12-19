@@ -9,7 +9,7 @@
       "path": "skills/doc-coauthoring",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
-      "contentHash": "sha256:ff2eb6e292afa7033da4dc0ed8b1dc99fa13f6c88334e959ef9d97ab89dabe6b",
+      "contentHash": "sha256:f6b3d586c2d70a66b9f85b07becebece0a87502cf533b96dccfc92529b64a8eb",
       "syncedAt": "2026-12-19T08:55:05Z"
     },
     "docx": {
@@ -19,7 +19,7 @@
       "path": "skills/docx",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
-      "contentHash": "sha256:a762c2abbf6c8668cba259582139bbbc65e4262363674a97f12454a58ee112c6",
+      "contentHash": "sha256:ea9a61f30b3ad50e148c3cab44e0ab1b85e5b6314d3b7690eeb6f59b84d49671",
       "syncedAt": "2026-12-19T08:55:05Z"
     },
     "pdf": {
@@ -29,7 +29,7 @@
       "path": "skills/pdf",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "ff7f37394819e5fa311324f953e3c0053a12309d",
-      "contentHash": "sha256:f69639f56ca739ae8799b25891fd68bc6c669c3e977a858038a870d903f04fe0",
+      "contentHash": "sha256:c363d7f945bb398d0e73f9812444f4192b7c786fc2eaa6debc1e5c6d821da77e",
       "syncedAt": "2026-12-19T08:55:05Z"
     },
     "pptx": {
@@ -39,7 +39,7 @@
       "path": "skills/pptx",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "1c0176bffc8752e4c4a22eaa8e142a55cc178990",
-      "contentHash": "sha256:8b364ec6480ec48cbf1c5159a8e03cf0fdce519e905bd1b7b96b304569245cb1",
+      "contentHash": "sha256:ff3935942e9089d15d396928aa079e5bd61ece34a4cf68f54a4eba1d5320ae3f",
       "syncedAt": "2026-12-19T08:55:05Z"
     },
     "skill-creator": {
@@ -49,7 +49,7 @@
       "path": "skills/skill-creator",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
-      "contentHash": "sha256:912eb3d0a6cc49d0047841e828a5b5aa4de111217f541d3e46ee98b9aef0a75f",
+      "contentHash": "sha256:b6c04be6e0763759de2f0113045f7e9c3e22703cad3999558f0f65ad88d0c539",
       "syncedAt": "2026-12-19T08:55:05Z"
     },
     "xlsx": {
@@ -59,7 +59,7 @@
       "path": "skills/xlsx",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "treeSha": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
-      "contentHash": "sha256:69a365a181fb379c3c587a35ba8e48fda30755e5cd1df3a0076dacfe1a8c9497",
+      "contentHash": "sha256:7011933a40f74de244d10490c6970aaa33068742b2207a1185424584c4ecada3",
       "syncedAt": "2026-12-19T08:55:05Z"
     }
   }

@@ -2,6 +2,28 @@
 
 Workspace repository for shared agent skills and tooling across multiple AI coding harnesses.
 
+## Python 環境（`uv`）與跨平台支援
+
+本 repo 使用 **`uv`** 管理 Python 版本（透過 `.python-version` 鎖定 `3.14`），並支援 **macOS 與 Windows**：
+
+```bash
+# 首次設定（自動下載 Python 3.14 並建立 .venv）
+uv sync
+
+# 執行腳本（macOS / Windows 指令一致）
+uv run scripts/sync-skills.py --check
+
+# 臨時需要額外 Python 套件（不污染全域環境）
+uv run --with openpyxl python your_script.py
+```
+
+### 跨平台一致性設計
+
+- **`.gitattributes`**：統一文字檔使用 `LF` 換行（`.bat`/`.cmd` 除外），避免 Windows Git 的 `core.autocrlf=true` 導致 `contentHash` 不一致。
+- **[`scripts/sync-skills.py`](./scripts/sync-skills.py)**：
+  - `contentHash` 以相對路徑與檔案內容計算，**忽略 POSIX 執行權限位元**，避免 Windows NTFS 誤報 `LOCAL-DRIFT`。
+  - 抓取上游 repo 時加上 `-c core.autocrlf=false`，並以 UTF-8 與 `LF` 寫出 `skills-lock.json`。
+
 ## 為什麼使用 `.agents/skills/` 而不是 `.agent/skills/`？
 
 為了讓四個主要 harness **原生自動偵測**、不需額外 symlink 或重複拷貝，統一放在 **`.agents/skills/`**（複數）：
@@ -32,35 +54,37 @@ Workspace repository for shared agent skills and tooling across multiple AI codi
 
 - `commit`：記錄同步時的上游 commit SHA
 - `treeSha`：記錄該 skill 子目錄的 git tree SHA，monorepo 其他 skill 更新時不會產生無意義 diff
-- `contentHash`：本地目錄的決定性 SHA-256（含相對路徑與執行權限位元），用來偵測本地修改並防止誤覆蓋
+- `contentHash`：本地目錄的決定性 SHA-256（含相對路徑與檔案內容，忽略 POSIX 執行權限位元以相容 Windows），用來偵測本地修改並防止誤覆蓋
 
 ### 常用指令
 
 ```bash
 # 檢查上游是否有更新或本地是否有修改（dry-run；有更新或 drift 時回傳 exit code 1）
-python3 scripts/sync-skills.py --check
+uv run scripts/sync-skills.py --check
 
 # 同步所有追蹤中的 skills（以單一 shallow sparse-clone 抓回）
-python3 scripts/sync-skills.py
+uv run scripts/sync-skills.py
 
 # 只檢查 / 同步指定 skill
-python3 scripts/sync-skills.py --check --skill pdf docx
-python3 scripts/sync-skills.py --skill pdf docx
+uv run scripts/sync-skills.py --check --skill pdf docx
+uv run scripts/sync-skills.py --skill pdf docx
 
 # 強制覆蓋本地修改
-python3 scripts/sync-skills.py --force
+uv run scripts/sync-skills.py --force
 
 # 暫時針對特定分支或 tag 測試（不會改寫 lockfile 內的 ref）
-python3 scripts/sync-skills.py --check --ref <branch-or-tag>
+uv run scripts/sync-skills.py --check --ref <branch-or-tag>
 ```
+
+> 註：`scripts/sync-skills.py` 僅依賴 `git` 與 Python 3 標準庫，因此即使未安裝 `uv`，也可直接使用 `python3`（macOS/Linux）或 `python`（Windows）執行。
 
 ### 新增其他上游 Skill
 
 1. 在 `skills-lock.json` 的 `skills` 底下新增一筆（只需填 `source`、`repo`、`ref`、`path`）。
-2. 執行 `python3 scripts/sync-skills.py --skill <new-skill>`，腳本會自動抓取並補齊 `commit`、`treeSha`、`contentHash`、`syncedAt`。
+2. 執行 `uv run scripts/sync-skills.py --skill <new-skill>`，腳本會自動抓取並補齊 `commit`、`treeSha`、`contentHash`、`syncedAt`。
 
 ## 建議與後續可選增強
 
 1. **自動化檢查更新**：可新增排程 GitHub Action（每週跑 `python3 scripts/sync-skills.py` 並開 PR），但需先在 repo Settings 開啟 workflow 建立 PR 權限。
 2. **區分自有與上游 skills**：若未來新增團隊自製 skill，建議同樣放在 `.agents/skills/`，但**不要**加入 `skills-lock.json`（只追蹤第三方上游 skills），即可清楚區隔來源。
-3. **執行環境提醒**：部分 document skills 的腳本依賴外部工具（例如 Python 套件 `openpyxl` / `pypdf`、LibreOffice 或 Node.js），使用對應腳本時再按需安裝即可。
+3. **執行環境提醒**：部分 document skills 的腳本依賴外部工具（例如 Python 套件 `openpyxl` / `pypdf`、LibreOffice 或 Poppler），Python 套件優先透過 `uv run --with` 按需執行。

@@ -1,0 +1,7 @@
+[project]
+name = "big-head"
+version = "0.1.0"
+description = "Workspace repository for Sara's agent (big-head / 大頭), shared skills, and tooling."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []

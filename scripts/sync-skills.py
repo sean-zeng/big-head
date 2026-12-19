@@ -34,6 +34,7 @@ def run_git(args: list[str], cwd: Path | None = None) -> str:
         check=True,
         capture_output=True,
         text=True,
+        encoding="utf-8",
     )
     return result.stdout.strip()
 
@@ -70,9 +71,8 @@ def compute_content_hash(directory: Path) -> str:
             target = os.readlink(full_path)
             hasher.update(f"L\0{rel_str}\0{target}\n".encode("utf-8"))
         elif stat.S_ISREG(st.st_mode):
-            is_exec = "1" if (st.st_mode & 0o111) else "0"
             data = full_path.read_bytes()
-            hasher.update(f"F\0{rel_str}\0{is_exec}\0{len(data)}\0".encode("utf-8"))
+            hasher.update(f"F\0{rel_str}\0{len(data)}\0".encode("utf-8"))
             hasher.update(data)
             hasher.update(b"\n")
     return f"sha256:{hasher.hexdigest()}"
@@ -81,7 +81,20 @@ def compute_content_hash(directory: Path) -> str:
 def clone_upstream_paths(repo: str, ref: str, paths: list[str], dest: Path) -> tuple[str, dict[str, str]]:
     """Shallow sparse-clone only the requested paths from an upstream repo."""
     run_git(
-        ["clone", "--depth", "1", "--filter=blob:none", "--sparse", "--no-checkout", "--branch", ref, repo, str(dest)]
+        [
+            "clone",
+            "-c",
+            "core.autocrlf=false",
+            "--depth",
+            "1",
+            "--filter=blob:none",
+            "--sparse",
+            "--no-checkout",
+            "--branch",
+            ref,
+            repo,
+            str(dest),
+        ]
     )
     run_git(["sparse-checkout", "set", "--cone", *paths], cwd=dest)
     run_git(["checkout", "HEAD"], cwd=dest)
@@ -109,7 +122,7 @@ def load_lockfile(path: Path) -> dict:
 
 
 def save_lockfile(path: Path, data: dict) -> None:
-    with path.open("w", encoding="utf-8") as fh:
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(data, fh, indent=2, sort_keys=False)
         fh.write("\n")
 
